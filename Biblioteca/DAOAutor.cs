@@ -70,7 +70,7 @@ namespace Biblioteca
         // preencher vetor---- coletar os dados do banco e preencher o vetor 
         public void PreencherVetor()
         {
-            string query = "select+ from autor";// buscando todos os dados da tabela autor 
+            string query = "select * from autor";// buscando todos os dados da tabela autor 
                                                 // isntanciar os vetores 
             this.codigo = new int[100];
             this.nome = new string[100];

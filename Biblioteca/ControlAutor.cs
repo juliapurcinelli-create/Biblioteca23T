@@ -1,6 +1,7 @@
 ﻿using Google.Protobuf.WellKnownTypes;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -75,14 +76,58 @@ namespace Biblioteca
                         Console.WriteLine(this.autor.ConsultarPorCodigo(codigo));  
                         break;
                     case 4:
-                        Console.WriteLine("Excluir Autor");
+                        Console.WriteLine("Atualizar  Autor");
+                        Console.WriteLine(" informe o codigo do autor que deseja atualizar");   
+                        codigo= Convert.ToInt32(Console.ReadLine());
+
+
+
+                        //// criar um menu para atualizaçao ]
+                        Console.WriteLine(" escolha qual campo deseja atualizar" +
+                                          "\n 1.Nome"                            +
+                                          "\n 2.Genero"                          +
+                                          "\n 3.Endereço");
+                        int opcaoCampo= Convert.ToInt32(Console.ReadLine());
+                        string campo = "";
+                        // Escolha 
+                         switch ( opcaoCampo)
+                            {
+                                case 1:
+                                campo = "Nome ";
+                                break;
+                                case 2:
+                                campo = "Genero";
+                                break;  
+                                case 3:
+                                campo = "Endereço";
+                                break;  
+
+                            default:
+                                Console.WriteLine(" Não é possivel atualizar! Escolha um campo Válido");
+                                break;
+                               
+                        }// fim do escolha 
+
+                        // pedir um novo dado 
+                        Console.WriteLine($"informe um novo {campo}");
+                        String novoDado= Console.ReadLine();    
+                        Console.WriteLine(this.autor.Atualizar(codigo,campo,novoDado));//chamar o método atualizar
+                                          
+                        break;
+                    case 5:
+                        Console.WriteLine( " Excluir Autor");
+                        // solicitar um codigo 
+                        Console.WriteLine("informe o autor que deseja excluir");
+                        codigo= Convert.ToInt32(Console.ReadLine());        
+
+                        Console.WriteLine(this.autor.Deletar(codigo));  
                         break;
 
                     default:
                         Console.WriteLine("Código informado é inválido!");
                         break;                   
             }// fim do esolha 
-        } while(this.opcao !=0);
+        } while(this.opcao !=0); 
 
         }//fim do metodo 
 
